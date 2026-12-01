@@ -513,8 +513,8 @@ const PLACES = {
 
 /* Ingressos. ok = já comprado */
 const TICKETS = [
-  {name:'Disney', days:['06','07'], ok:false, note:'2 dias, um parque por dia, sem Park Hopper.'},
-  {name:'Universal', days:['09','10','13'], ok:false, note:'Ingresso especial da Azul: 3 dias, válido por 7 dias corridos.'},
+  {name:'Disney', days:['06','09'], ok:false, note:'2 dias, sem Park Hopper. Comprem com início em 06/12: o de 2 dias vale por 4 dias (06 a 09).'},
+  {name:'Universal', days:['08','11','13'], ok:true, note:'Um dia em cada parque, válido de 08 a 14/12. Não vale para o Hogwarts Express.'},
   {name:'SeaWorld Orlando', days:['15'], ok:true, note:'Mudou do dia 10 para o 15: confiram a data do ingresso.'},
   {name:'Busch Gardens', days:['12'], ok:true},
   {name:'NBA: Magic x 76ers', days:['14'], ok:true, pass:'Ingresso do jogo comprado'}
@@ -564,36 +564,15 @@ const DAYS = [
       'Não deixe sacolas à vista dentro do carro.'
     ] },
 
-  { id:'06', date:'2026-12-06', wd:'Dom', cat:'hs', title:'Dia Disney', sub:'Dia Disney · um parque', places:[], flag:'Parque a definir', flagShort:'A definir',
-    slot:{key:'d06', list:['hs','epcot','ak'], def:'hs', label:'Parque do dia (a definir)', evening:true},
-    stats:STATS_PARK,
-    items:[
-      {t:'08:30', ico:'car',  title:'Saída de casa', desc:'GPS para o estacionamento do {u}.'},
-      {t:'09:00', ico:'gate', title:'Chegada ao {u}', desc:'Abertura do parque. Chegar cedo garante as filas mais curtas do dia.'},
-      {t:'21:00', ico:'exit', title:'Saída do parque', desc:'Fim do dia e volta para a casa.'}
-    ],
+  { id:'06', date:'2026-12-06', wd:'Dom', cat:'hs', title:'Hollywood Studios', sub:'Dia Disney', places:['hs'],
+    stats:STATS_PARK, items:PARK_ITEMS('GPS para o estacionamento do Hollywood Studios.', 'Chegada ao Hollywood Studios'),
     tips:[
-      'O parque deste dia ainda está em aberto: toque em “Trocar” para comparar endereços e avisos.',
       'Nesse dia o Hollywood Studios funciona em horário normal. A festa de Natal dele cai nos dias 05 e 07.',
-      'O Animal Kingdom costuma fechar no fim da tarde: não chega até as 21h.',
-      'O EPCOT costuma ter fogos à noite e, em dezembro, o Festival of the Holidays.'
-    ] },
-
-  { id:'07', date:'2026-12-07', wd:'Seg', cat:'mk', title:'Magic Kingdom', sub:'Dia Disney', places:['mk'],
-    stats:STATS_PARK,
-    items:[
-      {t:'08:30', ico:'car',  title:'Saída de casa', desc:'GPS para o estacionamento no Transportation & Ticket Center (TTC).'},
-      {t:'09:00', ico:'gate', title:'Chegada ao Magic Kingdom', desc:'Do TTC ao portão, de monotrilho ou balsa: conte de 20 a 30 minutos.'},
-      {t:'21:00', ico:'exit', title:'Saída do parque', desc:'Fim do dia e volta para a casa.'}
-    ],
-    tips:[
-      'Na segunda não tem festa de Natal no Magic Kingdom: o parque funciona até o horário normal.',
-      'Saindo às 08:30, a entrada real deve ficar entre 09:30 e 09:45. Para pegar a abertura, saia por volta das 07:45.',
       'Use o app My Disney Experience para filas, mapa e Lightning Lane.',
       'Manhãs de dezembro são frescas e as tardes, quentes: vá de camadas.'
     ] },
 
-  { id:'08', date:'2026-12-08', wd:'Ter', cat:'compras', title:'Outlet International', sub:'Compras na International Drive', places:['intl'],
+  { id:'07', date:'2026-12-07', wd:'Seg', cat:'compras', title:'Outlet International', sub:'Compras na International Drive', places:['intl'],
     stats:[['Saída','09:30'],['Outlet','10:30'],['Volta','livre']],
     items:[
       {t:'09:30', ico:'car', title:'Saída de casa', desc:'Trajeto até a International Drive.'},
@@ -605,26 +584,39 @@ const DAYS = [
       'A International Drive tem muitas opções de restaurante para o almoço.'
     ] },
 
-  { id:'09', date:'2026-12-09', wd:'Qua', cat:'usf', title:'Universal Studios', sub:'Dia Universal', places:['usf'],
+  { id:'08', date:'2026-12-08', wd:'Ter', cat:'usf', title:'Universal Studios', sub:'Dia Universal', places:['usf'],
     stats:STATS_PARK, items:PARK_ITEMS(GPS_UNI, 'Chegada ao Universal Studios'),
     tips:[
-      'Usem o ingresso especial de 3 dias da Azul: os dias de Universal agora são 09, 10 e 13.',
-      'Universal Studios e Islands of Adventure ficam lado a lado e são ligados pelo Hogwarts Express (exige ingresso park-to-park).',
+      'O ingresso da Universal dá um dia em cada parque (Universal Studios, Islands e Epic) e vale de 08 a 14/12.',
+      'Esse ingresso não vale para o Hogwarts Express, que liga os dois parques.',
       'Use o app da Universal para filas e filas virtuais.'
     ] },
 
-  { id:'10', date:'2026-12-10', wd:'Qui', cat:'ioa', title:'Islands of Adventure', sub:'Dia Universal', places:['ioa'],
+  { id:'09', date:'2026-12-09', wd:'Qua', cat:'mk', title:'Magic Kingdom', sub:'Dia Disney', places:['mk'],
+    stats:STATS_PARK,
+    items:[
+      {t:'08:30', ico:'car',  title:'Saída de casa', desc:'GPS para o estacionamento no Transportation & Ticket Center (TTC).'},
+      {t:'09:00', ico:'gate', title:'Chegada ao Magic Kingdom', desc:'Do TTC ao portão, de monotrilho ou balsa: conte de 20 a 30 minutos.'},
+      {t:'21:00', ico:'exit', title:'Saída do parque', desc:'Fim do dia e volta para a casa.'}
+    ],
+    tips:[
+      'Na quarta não tem festa de Natal no Magic Kingdom: o parque funciona até o horário normal. As festas caem nos dias 08 e 10.',
+      'Saindo às 08:30, a entrada real deve ficar entre 09:30 e 09:45. Para pegar a abertura, saia por volta das 07:45.',
+      'Use o app My Disney Experience para filas, mapa e Lightning Lane.'
+    ] },
+
+  { id:'10', date:'2026-12-10', wd:'Qui', cat:'livre', title:'Dia livre', sub:'Descanso ou passeio opcional', places:[],
+    stats:null, items:[], ideas:['ksc','icon','millenia','gatorland'], empty:'Nenhum horário fixo. Veja as sugestões abaixo, se quiser sair.',
+    tips:[
+      'Dia para recuperar energia: vem depois de dois parques seguidos (08 e 09).',
+      'Se for ao Kennedy Space Center, saia cedo: é dia inteiro.'
+    ] },
+
+  { id:'11', date:'2026-12-11', wd:'Sex', cat:'ioa', title:'Islands of Adventure', sub:'Dia Universal', places:['ioa'],
     stats:STATS_PARK, items:PARK_ITEMS(GPS_UNI, 'Chegada ao Islands of Adventure'),
     tips:[
       'Fica ao lado do Universal Studios, com a mesma garagem e entrada pelo CityWalk.',
-      'Segundo dia seguido de Universal: o dia livre vem logo depois.'
-    ] },
-
-  { id:'11', date:'2026-12-11', wd:'Sex', cat:'livre', title:'Dia livre', sub:'Descanso ou passeio opcional', places:[],
-    stats:null, items:[], ideas:['ksc','icon','millenia','gatorland'], empty:'Nenhum horário fixo. Veja as sugestões abaixo, se quiser sair.',
-    tips:[
-      'Dia para recuperar energia: vem depois de dois parques seguidos e antes do Busch Gardens.',
-      'Se for ao Kennedy Space Center, saia cedo: é dia inteiro.'
+      'Começa uma sequência de 3 dias pesados: Islands, Busch Gardens e Epic Universe.'
     ] },
 
   { id:'12', date:'2026-12-12', wd:'Sáb', cat:'busch', title:'Busch Gardens', sub:'Tampa', places:['busch'],
@@ -692,7 +684,7 @@ const DAYS = [
 
 const TODO = [
   {day:'15', sev:'warn', text:'O SeaWorld mudou do dia 10 para o 15: confiram se o ingresso tem data marcada.'},
-  {day:'06', sev:'info', text:'Escolher o parque do dia 06 (vai ser um só) e comprar o ingresso da Disney.'},
+  {day:'06', sev:'info', text:'Comprar o ingresso da Disney de 2 dias com início em 06/12 (vale até 09/12).'},
   {day:'14', sev:'info', text:'Escolher o shopping da manhã do dia 14.'},
   {day:'12', sev:'warn', text:'Busch Gardens fica a ~1h30 e costuma abrir às 10h.'}
 ];
