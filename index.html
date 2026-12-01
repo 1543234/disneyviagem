@@ -515,9 +515,9 @@ const PLACES = {
 const TICKETS = [
   {name:'Disney', days:['06','09'], ok:false, note:'2 dias, sem Park Hopper. Comprem com início em 06/12: o de 2 dias vale por 4 dias (06 a 09).'},
   {name:'Universal', days:['08','11','13'], ok:true, note:'Um dia em cada parque, válido de 08 a 14/12. Não vale para o Hogwarts Express.'},
-  {name:'SeaWorld Orlando', days:['15'], ok:true, note:'Mudou do dia 10 para o 15: confiram a data do ingresso.'},
-  {name:'Busch Gardens', days:['12'], ok:true},
-  {name:'NBA: Magic x 76ers', days:['14'], ok:true, pass:'Ingresso do jogo comprado'}
+  {name:'Busch Gardens', days:['12'], ok:true, note:'Mesmo ingresso do SeaWorld: 2 visitas sem data, com estacionamento e refeições incluídos.'},
+  {name:'NBA: Magic x 76ers', days:['14'], ok:true, pass:'Ingresso do jogo comprado', note:'Seção 222, fileira 8, assentos 1 a 4. Precisa levar impresso.'},
+  {name:'SeaWorld Orlando', days:['15'], ok:true, note:'2ª visita do ingresso de 2 parques. As visitas precisam ser feitas em até 14 dias.'}
 ];
 
 /* Avisos que valem só para uma data e só para o parque que vai até a noite */
@@ -627,6 +627,7 @@ const DAYS = [
       {t:'21:00', ico:'exit', title:'Saída do parque', desc:'Volta de cerca de 1h30. Chegada em casa perto das 22:30.'}
     ],
     tips:[
+      'Ingresso de 2 visitas (Busch Gardens e SeaWorld): estacionamento e refeições à vontade (All-Day Dining) já estão incluídos. Levem o ingresso impresso ou baixado e documento com foto.',
       'À noite, em dezembro, o parque costuma ter o evento Christmas Town.',
       'No dia seguinte tem Universal às 08:30: considere sair do parque mais cedo.'
     ] },
@@ -645,11 +646,11 @@ const DAYS = [
       {t:'10:00', ico:'bag',    title:'Shopping', desc:'Manhã de compras. Shopping a definir.', tbd:true},
       {t:'14:00', ico:'home',   title:'Volta para casa', desc:'Pausa para descansar antes do jogo.'},
       {t:'16:00', ico:'car',    title:'Saída para o jogo', desc:'Trajeto até o centro de Orlando. No fim da tarde a I-4 costuma ter trânsito.'},
-      {t:'19:00', ico:'trophy', title:'Orlando Magic x Philadelphia 76ers', desc:'Jogo da NBA no Kia Center.'}
+      {t:'19:00', ico:'trophy', title:'Orlando Magic x Philadelphia 76ers', desc:'Jogo da NBA no Kia Center. Seção 222, fileira 8, assentos 1 a 4.'}
     ],
     tips:[
       'Saindo às 16:00, a chegada deve ficar perto das 17:00, duas horas antes do jogo. Dá tempo de jantar perto da arena.',
-      'Deixem os ingressos do jogo salvos no celular antes de sair de casa.',
+      'O ingresso do jogo não vale no celular: precisa ser impresso em papel.',
       'O Disney Springs passou para a manhã do dia 16.'
     ] },
 
@@ -658,6 +659,7 @@ const DAYS = [
     tips:[
       'Confira o horário de abertura no site: pode ser 9h ou 10h.',
       'Mako e Kraken são as montanhas-russas mais fortes. Vá nelas cedo.',
+      'Segunda visita do ingresso de 2 parques: estacionamento e refeições à vontade (All-Day Dining) incluídos. Levem documento com foto.',
       'Em dezembro o parque costuma ter programação de Natal à noite.',
       'Último dia de parque: deixem as malas adiantadas.'
     ] },
@@ -683,7 +685,7 @@ const DAYS = [
 ];
 
 const TODO = [
-  {day:'15', sev:'warn', text:'O SeaWorld mudou do dia 10 para o 15: confiram se o ingresso tem data marcada.'},
+  {day:'14', sev:'warn', text:'Imprimir os 4 ingressos da NBA: eles não valem no celular.'},
   {day:'06', sev:'info', text:'Comprar o ingresso da Disney de 2 dias com início em 06/12 (vale até 09/12).'},
   {day:'14', sev:'info', text:'Escolher o shopping da manhã do dia 14.'},
   {day:'12', sev:'warn', text:'Busch Gardens fica a ~1h30 e costuma abrir às 10h.'}
